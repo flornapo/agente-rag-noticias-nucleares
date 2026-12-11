@@ -8,7 +8,7 @@ Sistema en n8n que todos los días recolecta noticias de la industria nuclear (A
 **Archivos de la entrega**
 - `workflow-agente-rag.json`: workflow exportado de n8n.
 - `README.md`: este documento.
-- `/capturas`: capturas del canvas y de ejecuciones de prueba.
+- `/Capturas`: capturas del canvas y de ejecuciones de prueba.
 
 ---
 
@@ -214,11 +214,11 @@ Si la decision es "datos_insuficientes", completá titulo, bajada, articulo y fu
 
 ## 8. Capturas
 
-Las capturas están en la carpeta [`/capturas`](./capturas):
+Las capturas están en la carpeta [`/Capturas`](./Capturas):
 
-- [`canvas.png`](./capturas/canvas.png): canvas completo del workflow.
-- [`ejecucion-exitosa.png`](./capturas/ejecucion-exitosa.png): ejecución con alcance "mundial": el agente consulta `buscar_noticias`, el IF "¿Publicar?" da verdadero y se crea el Google Doc con el artículo.
-- [`ejecucion-ingesta.png`](./capturas/ejecucion-ingesta.png): ejecución de la ingesta diaria: GNews + RSS, limpieza, guardado en Supabase y mail diario.
+- [`canvas.png`](<./Capturas/canvas.png>): canvas completo del workflow.
+- [`Ejecución exitosa.png`](<./Capturas/Ejecución exitosa.png>) y [`Ejecución exitosa 2.png`](<./Capturas/Ejecución exitosa 2.png>): ejecuciones exitosas del workflow (ingesta de noticias y generación del informe con el agente).
+- [`Recepción de mail.png`](<./Capturas/Recepción de mail.png>): mail recibido en la casilla de destino.
 
 ---
 
