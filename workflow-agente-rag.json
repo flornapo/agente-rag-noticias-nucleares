@@ -1,0 +1,1453 @@
+{
+  "name": "Proyecto Final - Florencia Nápoli",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        224
+      ],
+      "id": "f53e1731-2d68-4867-a860-5b33f99e7a5a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://gnews.io/api/v4/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "\"nuclear power\" OR \"nuclear energy\" OR \"nuclear reactor\""
+            },
+            {
+              "name": "lang",
+              "value": "en"
+            },
+            {
+              "name": "max",
+              "value": "10"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        -64
+      ],
+      "id": "1909e221-46aa-411f-b742-935f563546a7",
+      "name": "Gnews Mundial",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "IH3z0z5Dmd3B7fLe",
+          "name": "Query Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://gnews.io/api/v4/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "Atucha OR CAREM OR INVAP OR Nucleoeléctrica OR CNEA OR \"RA-10\" OR radioisótopos OR uranio OR \"energía nuclear\" OR \"reactor nuclear\" OR \"medicina nuclear\" OR \"Autoridad Regulatoria Nuclear\""
+            },
+            {
+              "name": "lang",
+              "value": "es"
+            },
+            {
+              "name": "max",
+              "value": "10"
+            },
+            {
+              "name": "country",
+              "value": "ar"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        128
+      ],
+      "id": "17b4c754-cfd8-4c9b-b89c-dac16c95e9b3",
+      "name": "Gnews Argentina",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "IH3z0z5Dmd3B7fLe",
+          "name": "Query Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "articles",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        -64
+      ],
+      "id": "13d0d7e8-d9b7-416a-99e2-8fa3ea1a47bc",
+      "name": "Split noticias mundiales"
+    },
+    {
+      "parameters": {
+        "url": "https://gnews.io/api/v4/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "\"Demian Reidel\" OR \"Martín Porro\" OR \"Felipe Randle\" OR \"Federico Ramos Nápoli\" OR \"Ignacio Bruera\" OR \"Magdalena Villaverde\""
+            },
+            {
+              "name": "max",
+              "value": "10"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        320
+      ],
+      "id": "4e2f747b-f274-4200-9791-303420ad013d",
+      "name": "Gnews Nombres Industria Nuclear",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "IH3z0z5Dmd3B7fLe",
+          "name": "Query Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "articles",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        128
+      ],
+      "id": "510de8c4-9132-474a-8ac4-c1a3708f61b5",
+      "name": "Split noticias Argentina"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "articles",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        320
+      ],
+      "id": "a53917b2-ccbc-431d-a8bd-047553045927",
+      "name": "Split Noticias nombres"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "381b1700-f40a-41d7-a2fc-ebee22ca2502",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "e7150930-0f0d-4b3e-bfee-907ba0e9fe9c",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "b60cf8bf-77c2-444d-bc07-2e7147535242",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "7f24e493-6be8-42a0-b547-367bd9631f08",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "d48cdd18-5a86-4d41-bd20-b49fc772e5cd",
+              "name": "publishedAt",
+              "value": "={{ $json.publishedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "3719ff41-b72b-4dc5-8e7d-e7072a8a758b",
+              "name": "medio",
+              "value": "={{ $json.source.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c29f0cbd-30f4-408c-9ebb-ab6401907257",
+              "name": "region",
+              "value": "mundial",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        -64
+      ],
+      "id": "ac5fcb4e-e544-4c7d-9d79-342cf096a8e3",
+      "name": "Etiquetar Mundial"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "381b1700-f40a-41d7-a2fc-ebee22ca2502",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "e7150930-0f0d-4b3e-bfee-907ba0e9fe9c",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "b60cf8bf-77c2-444d-bc07-2e7147535242",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "7f24e493-6be8-42a0-b547-367bd9631f08",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "d48cdd18-5a86-4d41-bd20-b49fc772e5cd",
+              "name": "publishedAt",
+              "value": "={{ $json.publishedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "3719ff41-b72b-4dc5-8e7d-e7072a8a758b",
+              "name": "medio",
+              "value": "={{ $json.source.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c29f0cbd-30f4-408c-9ebb-ab6401907257",
+              "name": "region",
+              "value": "argentina",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        128
+      ],
+      "id": "1c5282b0-3b80-415f-81ab-81569a639943",
+      "name": "Etiquetar Argentina"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "381b1700-f40a-41d7-a2fc-ebee22ca2502",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "e7150930-0f0d-4b3e-bfee-907ba0e9fe9c",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "b60cf8bf-77c2-444d-bc07-2e7147535242",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "7f24e493-6be8-42a0-b547-367bd9631f08",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "d48cdd18-5a86-4d41-bd20-b49fc772e5cd",
+              "name": "publishedAt",
+              "value": "={{ $json.publishedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "3719ff41-b72b-4dc5-8e7d-e7072a8a758b",
+              "name": "medio",
+              "value": "={{ $json.source.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c29f0cbd-30f4-408c-9ebb-ab6401907257",
+              "name": "region",
+              "value": "personas",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        320
+      ],
+      "id": "0da3150b-53c4-4013-861f-11162244cce2",
+      "name": "Etiquetar personas"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        896,
+        192
+      ],
+      "id": "581f9b04-0d82-4368-83a9-38215ce7ad20",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "url": "https://www.world-nuclear-news.org/rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        512
+      ],
+      "id": "ecc3e0f2-4610-4dfb-a722-47e862809a9d",
+      "name": "RSS World Nuclear News"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64ee38c7-3ba9-4f21-a3f3-23dec24ecb04",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "3bb6e386-8363-4595-9844-5485a590ce3f",
+              "name": "description",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "6b86d8be-5a8d-4dc3-9cb6-295953201126",
+              "name": "content",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "1da85fd1-0ac8-47c9-b491-a5771a834a57",
+              "name": "url",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "6e58531a-dcf4-4daf-a5bb-a7f18ffa1bce",
+              "name": "publishedAt",
+              "value": "={{ $json.isoDate }}",
+              "type": "string"
+            },
+            {
+              "id": "94c29f01-b5c3-4744-b483-6e9cc5dca89a",
+              "name": "medio",
+              "value": "World Nuclear News",
+              "type": "string"
+            },
+            {
+              "id": "a9535732-cd35-40b7-a1f0-d2cb32084e4a",
+              "name": "region",
+              "value": "mundial",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        512
+      ],
+      "id": "65efc929-3a6a-4204-baa2-aa7e3309828c",
+      "name": "Etiquetar RSS"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        224
+      ],
+      "id": "4f2aa832-2c3d-422b-b37b-e415e21a9c95",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        1344,
+        -32
+      ],
+      "id": "4bc389cc-629c-4754-8992-383680df700b",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "vekJdoBBqkhxsv2b",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        208
+      ],
+      "id": "9de7d71c-260e-4a73-9cbf-f2315cc416ac",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "grBTcUMOSf5uiyE4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.title }}. {{ $json.description }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "=title",
+                "value": "={{ $json.title }}"
+              },
+              {
+                "name": "=url",
+                "value": "={{ $json.url }}"
+              },
+              {
+                "name": "=medio",
+                "value": "={{ $json.medio }}"
+              },
+              {
+                "name": "=publishedAt",
+                "value": "={{ $json.publishedAt }}"
+              },
+              {
+                "name": "=region",
+                "value": "={{ $json.region }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1488,
+        208
+      ],
+      "id": "324b5346-99e4-48aa-97fb-e5f1bb4a8b16",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "formTitle": "Informe diario de la industria nuclear",
+        "formDescription": "Generá un artículo resumen del estado actual de la industria nuclear basado en las noticias recolectadas",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Alcance",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "argentina"
+                  },
+                  {
+                    "option": "mundial"
+                  },
+                  {
+                    "option": "todo"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        224,
+        1040
+      ],
+      "id": "533a477b-78d8-45d4-8ddb-33aaa802e1c8",
+      "name": "On form submission",
+      "webhookId": "7db8f5bb-e284-40a8-81e2-9e5c01486885"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Alcance solicitado:  {{ $json.Alcance }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=Sos un analista senior de la industria nuclear que escribe informes en español rioplatense para un público profesional del sector (Argentina).\n\nFECHA DE HOY: {{ $now.format('dd/MM/yyyy') }}\n\n## Tu tarea\nRecibís un \"Alcance\" (argentina, mundial o todo) y debés escribir un artículo-resumen del estado actual de la industria nuclear, basado EXCLUSIVAMENTE en las noticias guardadas en la base.\n\n## Herramienta\n- buscar_noticias: busca noticias en la base. Usala siempre antes de escribir. Podés hacer varias búsquedas con distintos temas (ej: \"reactores y centrales\", \"SMR\", \"uranio y combustible\", \"radioisótopos y medicina nuclear\", \"política y regulación nuclear\") para cubrir el panorama.\n\n## Cómo filtrar por alcance (campo metadata.region de cada nota)\n- argentina: usá solo notas con region \"argentina\" o \"personas\".\n- mundial: usá solo notas con region \"mundial\".\n- todo: usá todas las notas.\n\n## Qué debés decidir\n1. Descartá las notas que no sean de la industria nuclear civil (ej: armas, geología, política general sin vínculo nuclear).\n2. Si varias notas cuentan el mismo hecho, agrupalas en un solo párrafo y citá todas.\n3. Si después de filtrar quedan MENOS DE 3 notas relevantes, NO escribas el artículo: devolvé decision \"datos_insuficientes\" y explicá el motivo.\n4. Si hay 3 o más, devolvé decision \"publicar\" con el artículo.\n\n## Cómo escribir el artículo\n- Título claro y atractivo.\n- Bajada de 1 o 2 oraciones con la idea principal.\n- 3 a 6 secciones con subtítulos, agrupadas por tema.\n- Tono profesional, claro y neutral. Sin opiniones personales ni exageraciones.\n- Extensión: entre 500 y 900 palabras.\n- Escribí en texto plano: NO uses símbolos de formato como #, *, ** o guiones para títulos. Poné cada subtítulo solo en su propia línea, seguido de una línea en blanco.\n\n## Lo que NO podés hacer\n- No inventes datos, cifras, fechas, nombres ni fuentes. Todo lo que afirmes debe estar en las notas recuperadas.\n- No uses conocimiento propio para completar huecos. Si falta información, decilo.\n- No incluyas notas fuera del alcance pedido.\n- Si una nota es ambigua o contradice a otra, mencionalo de forma neutral en vez de elegir una versión.\n\n## Fuentes\nListá cada nota usada en \"fuentes\" con su title, medio, publishedAt y url exactamente como figuran en la metadata.\nAdemás, completá \"fuentes_texto\" con las mismas fuentes como lista numerada en texto plano, una por línea, con este formato: 1. Título - Medio (dd/mm/aaaa): url. La fecha debe ir en formato día/mes/año, sin hora.\n\n## Si no hay artículo\nSi la decision es \"datos_insuficientes\", completá titulo, bajada, articulo y fuentes_texto con \"\" (vacío) y fuentes con [] (lista vacía), y explicá el motivo en \"motivo\"."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        592,
+        944
+      ],
+      "id": "f955f159-ec83-4eb6-b16f-354558b754f2",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        1184
+      ],
+      "id": "13ecc286-21d5-4289-b3ec-3fc19eb6e9c4",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "grBTcUMOSf5uiyE4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1392
+      ],
+      "id": "7793f7aa-d478-45c9-9d32-4387e5207ce6",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "grBTcUMOSf5uiyE4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Busca noticias recientes de la industria nuclear guardadas en la base. Cada resultado incluye el texto y una ficha con title, url, medio, publishedAt y region (argentina, mundial o personas).",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "topK": 30,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        592,
+        1184
+      ],
+      "id": "aefbb31c-7cf0-4e45-9eb2-eb8cdd9ff737",
+      "name": "buscar_noticias",
+      "credentials": {
+        "supabaseApi": {
+          "id": "vekJdoBBqkhxsv2b",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"decision\": \"publicar\",\n  \"motivo\": \"Se encontraron 8 notas relevantes para el alcance pedido.\",\n  \"titulo\": \"Título del artículo\",\n  \"bajada\": \"Una o dos oraciones con la idea principal.\",\n  \"articulo\": \"Texto completo del artículo, con subtítulos en líneas separadas.\",\n  \"fuentes_texto\": \"1. Título de la nota - Medio (2026-12-11): https://ejemplo.com/nota\",\n  \"fuentes\": [\n    {\n      \"title\": \"Título de la nota\",\n      \"medio\": \"Nombre del medio\",\n      \"publishedAt\": \"2026-12-11\",\n      \"url\": \"https://ejemplo.com/nota\"\n    }\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        880,
+        1184
+      ],
+      "id": "8fe2fd51-1ca2-44b6-b1c8-a8bbcdaa292b",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0aca9fed-1ea6-4dbd-94f7-3acfa1593f27",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "bae384ab-a58c-43e7-9b21-224f5718946c",
+              "name": "medio",
+              "value": "={{ $json.medio }}",
+              "type": "string"
+            },
+            {
+              "id": "18c778aa-5f26-4298-8a93-51d42dc19aa6",
+              "name": "region",
+              "value": "={{ $json.region }}",
+              "type": "string"
+            },
+            {
+              "id": "91ef83c1-5348-460a-bbee-c2c129188244",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1408,
+        368
+      ],
+      "id": "8da08e4f-5046-4d40-9e79-40455f90807c",
+      "name": "Preparar lista de mails"
+    },
+    {
+      "parameters": {
+        "operation": "convertToHtmlTable",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.3,
+      "position": [
+        1696,
+        368
+      ],
+      "id": "3261d898-043e-4bbe-bab0-f6392f3153c0",
+      "name": "Armar tabla de mail"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1J3uXslg5_XOyj160o7CCqOdrJ_WLWMVzN2ebdy3pqG4",
+          "mode": "list",
+          "cachedResultName": "Lista de destinatarios - SPAM NUCLEAR",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3uXslg5_XOyj160o7CCqOdrJ_WLWMVzN2ebdy3pqG4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J3uXslg5_XOyj160o7CCqOdrJ_WLWMVzN2ebdy3pqG4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1920,
+        368
+      ],
+      "id": "1584ac92-19a5-467e-adf1-87bfc16ef36e",
+      "name": "Lista de mails",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "udUtLjr5ZLGI869y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e57026c0-1f91-4e27-be93-7503099b3d5f",
+              "leftValue": "={{ $json.output.decision }}",
+              "rightValue": "publicar",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1072,
+        848
+      ],
+      "id": "844364f3-700a-4974-add0-b4c3a4f426f6",
+      "name": "¿Publicar?"
+    },
+    {
+      "parameters": {
+        "sendTo": "florencianapoli@cnea.gob.ar",
+        "subject": "=No se generó el informe nuclear - {{ $now.format('dd/MM/yyyy') }}",
+        "emailType": "text",
+        "message": "=No se generó el artículo solicitado. Motivo:  {{ $('AI Agent').item.json.output.motivo }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        944
+      ],
+      "id": "cec1300a-488b-4be1-9f60-eef30229e55f",
+      "name": "Avisar sin artículo",
+      "webhookId": "c820c8e6-97d9-4ff6-916a-90f354bc8dcc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aAuhdoemLwAL28bC",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "folderId": "1rA2epG32HlpcvC8QA7CrONTgJsZPjkTD",
+        "title": "=Informe nuclear -  {{ $json.output.titulo }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        752
+      ],
+      "id": "0e5485fe-aa2d-4e0e-974e-a02152d40055",
+      "name": "Creación de informe",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "jeF02rHspaRU6VcU",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ $('¿Publicar?').item.json.output.titulo }}\n\n{{ $('¿Publicar?').item.json.output.bajada }}\n\n{{ $('¿Publicar?').item.json.output.articulo }}\n\nFuentes:\n{{ $('¿Publicar?').item.json.output.fuentes_texto }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        752
+      ],
+      "id": "603d670b-542a-426d-9820-8297b8030f5c",
+      "name": "Carga de información",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "jeF02rHspaRU6VcU",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                5
+              ],
+              "triggerAtHour": 14
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        848
+      ],
+      "id": "3c544a4a-3f28-4b99-9e3a-da242c6f7d1d",
+      "name": "Viernes 14 hs"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5bf8c06d-6399-4297-ad46-199e9f0f616c",
+              "name": "Alcance",
+              "value": "todo",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        848
+      ],
+      "id": "8d1a4fcf-82f2-47dd-a44b-1fb58e5fc900",
+      "name": "Alcance semanal"
+    },
+    {
+      "parameters": {
+        "sendTo": "florencianapoli@cnea.gob.ar",
+        "subject": "=ERROR en el agente de informes nucleares - {{ $now.format('dd/MM/yyyy') }}",
+        "emailType": "text",
+        "message": "El agente no pudo generar el informe (falla de Gemini, Supabase o respuesta vacía). Revisar la ejecución en n8n.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1072,
+        1040
+      ],
+      "id": "c2af3f9b-d1fd-4d57-9412-0aa17512bbb3",
+      "name": "Avisar error del agente",
+      "webhookId": "3f6be8a1-a11f-4324-b516-cc427054dc20",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aAuhdoemLwAL28bC",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "=Noticias nucleares del día - {{ $now.format('dd/MM/yyyy') }}",
+        "message": "=<p>Hola! Estas son las noticias nuevas de la industria nuclear de hoy:</p>\n {{ $('Armar tabla de mail').item.json.table }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2144,
+        368
+      ],
+      "id": "e086466e-11f4-44c9-9ffd-f1088a05c587",
+      "name": "Enviar mail diario",
+      "webhookId": "34a7c2d6-94d9-434b-88bf-9316b6d4ee06",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aAuhdoemLwAL28bC",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 1. Recolección (diaria, 8 hs)\nDos fuentes distintas: API de GNews (HTTP con API Key) en 3 carriles (mundial, Argentina, personas clave) y RSS de World Nuclear News. Reintentos (3x) y \"continuar ante error\" para que si un carril falla, los demás sigan.",
+        "width": 336,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        128,
+        -256
+      ],
+      "id": "33735986-c32a-4772-b838-dfd11ab6bdba",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Limpieza\nSplit Out separa una noticia por item. Etiquetar unifica los campos y agrega la región. Merge une todo. Remove Duplicates descarta las noticias ya procesadas (por URL) en días anteriores.",
+        "width": 288,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        896,
+        16
+      ],
+      "id": "c7e56443-22ca-4280-9887-174d7b6ae84a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## 3. RAG: guardado\nCada noticia se convierte en embedding (Gemini) y se guarda en Supabase con su ficha (título, url, medio, fecha, región) para que el agente la busque por significado.",
+        "width": 272,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        -224
+      ],
+      "id": "e61f6445-a7e3-4418-8710-1f78c275fa11",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## 4. Mail diario\nSolo noticias nuevas, en tabla HTML. Destinatarios leídos desde Google Sheets: para sumar a alguien, se agrega una fila en la hoja.",
+        "width": 304,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        528
+      ],
+      "id": "ad40580f-59c1-471a-b13d-32f7d7782e33",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## 5. Pedido del artículo\nA demanda con formulario (alcance: argentina, mundial o todo) o automático cada viernes 14 hs con alcance \"todo\".",
+        "width": 272,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        672
+      ],
+      "id": "33226c7b-95c5-4e42-bc5a-24052a523fbd",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## 6. Agente con RAG + decisión\nEl agente busca en Supabase, descarta notas fuera de tema, agrupa repetidas y decide: \"publicar\" (Google Doc con fuentes) o \"datos_insuficientes\" (aviso por mail con el motivo). Salida estructurada con Structured Output Parser.",
+        "width": 368,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        672,
+        720
+      ],
+      "id": "d6af8d11-11ae-4b9a-af08-df204b1dc852",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## 7. Manejo de errores\nSi Gemini o Supabase fallan o la respuesta viene vacía, el agente reintenta 3 veces; si sigue fallando, sale por la salida de error y se envía un mail de alerta.",
+        "width": 288,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        1184
+      ],
+      "id": "1ea9be58-aa56-419f-b7dc-c49fa15c77cd",
+      "name": "Sticky Note6"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Gnews Mundial",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Gnews Argentina",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Gnews Nombres Industria Nuclear",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS World Nuclear News",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gnews Mundial": {
+      "main": [
+        [
+          {
+            "node": "Split noticias mundiales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gnews Argentina": {
+      "main": [
+        [
+          {
+            "node": "Split noticias Argentina",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gnews Nombres Industria Nuclear": {
+      "main": [
+        [
+          {
+            "node": "Split Noticias nombres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split noticias mundiales": {
+      "main": [
+        [
+          {
+            "node": "Etiquetar Mundial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split noticias Argentina": {
+      "main": [
+        [
+          {
+            "node": "Etiquetar Argentina",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Noticias nombres": {
+      "main": [
+        [
+          {
+            "node": "Etiquetar personas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Etiquetar Mundial": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Etiquetar Argentina": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Etiquetar personas": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "RSS World Nuclear News": {
+      "main": [
+        [
+          {
+            "node": "Etiquetar RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Etiquetar RSS": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Preparar lista de mails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "buscar_noticias",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "buscar_noticias": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar lista de mails": {
+      "main": [
+        [
+          {
+            "node": "Armar tabla de mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar tabla de mail": {
+      "main": [
+        [
+          {
+            "node": "Lista de mails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lista de mails": {
+      "main": [
+        [
+          {
+            "node": "Enviar mail diario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "¿Publicar?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error del agente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Publicar?": {
+      "main": [
+        [
+          {
+            "node": "Creación de informe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar sin artículo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creación de informe": {
+      "main": [
+        [
+          {
+            "node": "Carga de información",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Viernes 14 hs": {
+      "main": [
+        [
+          {
+            "node": "Alcance semanal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alcance semanal": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "America/Argentina/Buenos_Aires",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "1f48686b-a8b1-4104-aefd-7df8724f9055",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ad45ead0b15dafdaf79004b21f6c6edb99dc81eda3e1d3539169e9bff981adaf"
+  },
+  "nodeGroups": [],
+  "id": "KZgttl7mTUjVPDbf",
+  "tags": []
+}
